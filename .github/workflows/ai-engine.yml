@@ -1,15 +1,25 @@
-name: AI Engine Cron
+name: AI Engine – Automatic Runner
 
 on:
-  schedule:
-    - cron: "*/15 * * * *"
+  # Avvio manuale (SERVE per attivare il workflow la prima volta)
   workflow_dispatch:
 
+  # Avvio automatico ogni 15 minuti
+  schedule:
+    - cron: "*/15 * * * *"
+
 jobs:
-  run-engine:
+  run-ai-engine:
     runs-on: ubuntu-latest
+
     steps:
-      - name: Call Supabase AI Engine
+      - name: Call Supabase AI Engine Edge Function
         run: |
-          curl -X POST https://mhklhiczjubzvcgaudrg.supabase.co/functions/v1/ai-engine \
-          -H "Content-Type: application/json"
+          echo "Calling Supabase AI Engine..."
+
+          curl -X POST "${{ secrets.SUPABASE_URL }}/functions/v1/ai-engine" \
+            -H "Content-Type: application/json" \
+            -H "Authorization: Bearer ${{ secrets.SUPABASE_ANON_KEY }}" \
+            -d '{
+              "tf": "M15"
+            }'
