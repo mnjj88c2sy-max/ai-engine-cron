@@ -1,0 +1,15 @@
+name: AI Engine Cron
+
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+jobs:
+  run-engine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Call Supabase AI Engine
+        run: |
+          curl -X POST https://mhklhiczjubzvcgaudrg.supabase.co/functions/v1/ai-engine \
+          -H "Content-Type: application/json"
